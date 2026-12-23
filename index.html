@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,9 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* =========================================================
-       1. DESIGN TOKENS & BASE RESET
-       ========================================================= */
     :root {
       --bg-top: #090612;
       --bg-mid-1: #241242;
@@ -51,7 +47,6 @@
       position: relative;
     }
 
-    /* Subtle ambient stars behind the entire flow */
     .ambient-stars {
       position: fixed;
       inset: 0;
@@ -73,9 +68,6 @@
       50% { opacity: 0.75; transform: scale(1.25); }
     }
 
-    /* =========================================================
-       2. LAYOUT & SCREENS
-       ========================================================= */
     .app-shell {
       position: relative;
       z-index: 2;
@@ -108,9 +100,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* =========================================================
-       3. LOCK SCREEN (SCREEN 1)
-       ========================================================= */
     .lock-title {
       font-size: clamp(1.65rem, 6.8vw, 2.15rem);
       font-weight: 800;
@@ -221,9 +210,6 @@
       80% { transform: translateX(6px); }
     }
 
-    /* =========================================================
-       4. STARS HEART SCREEN (SCREEN 2)
-       ========================================================= */
     .sky-heading {
       font-size: clamp(1.9rem, 7.8vw, 2.4rem);
       font-weight: 800;
@@ -322,7 +308,6 @@
       transition: opacity 0.25s ease;
     }
 
-    /* Post-completion reveal block */
     .reveal-block {
       width: 100%;
       margin-top: 10px;
@@ -407,7 +392,6 @@
       border-color: rgba(255, 255, 255, 0.65);
     }
 
-    /* Gentle floating hearts on final answer */
     .floating-heart {
       position: fixed;
       bottom: -32px;
@@ -427,9 +411,6 @@
   <div class="ambient-stars" id="ambientStars" aria-hidden="true"></div>
 
   <main class="app-shell">
-    <!-- =======================================================
-         SCREEN 1: LOCK SCREEN
-         ======================================================= -->
     <section class="screen active" id="lockScreen" aria-label="شاشة الباسورد">
       <h1 class="lock-title">في سما معمولة<br />لينا إحنا الاتنين</h1>
 
@@ -465,9 +446,6 @@
       </form>
     </section>
 
-    <!-- =======================================================
-         SCREEN 2: STARS HEART SCREEN
-         ======================================================= -->
     <section class="screen" id="starsScreen" aria-label="نجومنا">
       <h2 class="sky-heading">نجومنا</h2>
       <div class="sky-counter" id="skyCounter">0 من 10</div>
@@ -506,7 +484,6 @@
     (function () {
       const PASSCODE = "1972022";
 
-      // Exact 10 Arabic messages requested by the user
       const MESSAGES = [
         "بحبك",
         "بحب عيونك",
@@ -520,7 +497,6 @@
         "أنت أجمـل حاجة حصلتلي في حياتي"
       ];
 
-      // 10 heart-shaped star coordinates (viewBox 100 x 96), starting from bottom tip clockwise
       const HEART_POINTS = [
         { x: 50, y: 86 },
         { x: 24, y: 65 },
@@ -534,7 +510,6 @@
         { x: 76, y: 65 }
       ];
 
-      // Populate subtle background stars
       const ambientStars = document.getElementById("ambientStars");
       for (let i = 0; i < 34; i++) {
         const dot = document.createElement("span");
@@ -549,7 +524,6 @@
         ambientStars.appendChild(dot);
       }
 
-      // Lock screen handling
       const lockScreen = document.getElementById("lockScreen");
       const starsScreen = document.getElementById("starsScreen");
       const passForm = document.getElementById("passForm");
@@ -577,7 +551,6 @@
         passHint.classList.remove("show");
       });
 
-      // Stars constellation setup
       const constellationWrap = document.getElementById("constellationWrap");
       const heartPolygon = document.getElementById("heartPolygon");
       const heartTrail = document.getElementById("heartTrail");
@@ -634,7 +607,6 @@
         heartTrail.setAttribute("points", pts.join(" "));
       }
 
-      // Final choice buttons
       choicePills.addEventListener("click", function (e) {
         const pill = e.target.closest("button[data-choice]");
         if (!pill) return;
@@ -664,7 +636,6 @@
         heartTimer = setInterval(spawnHeart, 650);
       }
 
-      // Replay button
       replayBtn.addEventListener("click", function () {
         if (heartTimer) {
           clearInterval(heartTimer);
@@ -672,4 +643,16 @@
         }
         litOrder.length = 0;
         litSet.clear();
-        
+        starButtons.forEach((btn) => btn.classList.remove("lit"));
+        skyCounter.textContent = "0 من 10";
+        starMessage.textContent = "دوس على أي نجمة";
+        heartPolygon.classList.remove("completed");
+        heartTrail.setAttribute("points", "");
+        revealBlock.classList.remove("show");
+        choicePills.style.display = "flex";
+        finalCelebration.classList.remove("show");
+      });
+    })();
+  </script>
+</body>
+</html>
