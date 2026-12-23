@@ -1,17 +1,675 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>migo ♥</title>
+  <title>في سما معمولة لينا إحنا الاتنين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* =========================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================= */
     :root {
-      --pink-soft: #ffd6e7;
-      --pink-mid: #f7a8c9;
-      --blue-soft: #cdeaff;
-      --blue-mid: #9ad1f5;
-      --glass: rgba(255, 255, 255, 0.42);
-      --glass-border: rgba(255, 255, 25
+      --bg-top: #090612;
+      --bg-mid-1: #241242;
+      --bg-mid-2: #4a235a;
+      --bg-bottom: #7b4a6e;
+      --gold: #f6c945;
+      --gold-bright: #ffe07d;
+      --gold-dark: #d8a21d;
+      --text-main: #f8f3ff;
+      --text-muted: rgba(248, 243, 255, 0.72);
+      --star-idle: rgba(255, 255, 255, 0.24);
+      --heart-fill: rgba(112, 24, 54, 0.56);
+      --heart-stroke: rgba(246, 201, 69, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(
+        180deg,
+        var(--bg-top) 0%,
+        var(--bg-mid-1) 38%,
+        var(--bg-mid-2) 70%,
+        var(--bg-bottom) 100%
+      );
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle ambient stars behind the entire flow */
+    .ambient-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0.25;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.14; transform: scale(0.85); }
+      50% { opacity: 0.75; transform: scale(1.25); }
+    }
+
+    /* =========================================================
+       2. LAYOUT & SCREENS
+       ========================================================= */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100dvh;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .screen {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeScreen 0.55s ease forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeScreen {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       3. LOCK SCREEN (SCREEN 1)
+       ========================================================= */
+    .lock-title {
+      font-size: clamp(1.65rem, 6.8vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 26px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .moon-box {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatMoon 4.2s ease-in-out infinite;
+    }
+
+    .moon-box svg {
+      width: 84px;
+      height: 84px;
+      filter: drop-shadow(0 0 16px rgba(246, 201, 69, 0.65));
+    }
+
+    @keyframes floatMoon {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .pass-form {
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pass-input {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 18px;
+      background: #ffffff;
+      color: #1b102b;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.14em;
+      outline: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .pass-input::placeholder {
+      color: #8b8299;
+      letter-spacing: 0;
+      font-weight: 600;
+    }
+
+    .pass-input:focus {
+      box-shadow: 0 0 0 3px rgba(246, 201, 69, 0.65), 0 10px 26px rgba(0, 0, 0, 0.32);
+    }
+
+    .gold-btn {
+      min-width: 156px;
+      height: 48px;
+      padding: 0 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 65%, var(--gold-dark) 100%);
+      color: #211404;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(246, 201, 69, 0.32);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .gold-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pass-hint {
+      min-height: 24px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffd1dc;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .pass-hint.show {
+      opacity: 1;
+    }
+
+    .shake {
+      animation: shakeX 0.38s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* =========================================================
+       4. STARS HEART SCREEN (SCREEN 2)
+       ========================================================= */
+    .sky-heading {
+      font-size: clamp(1.9rem, 7.8vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 4px;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .sky-counter {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .constellation-wrap {
+      position: relative;
+      width: min(92vw, 356px);
+      aspect-ratio: 1 / 0.96;
+      margin: 0 auto 14px;
+    }
+
+    .constellation-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .heart-polygon {
+      fill: transparent;
+      stroke: rgba(255, 255, 255, 0.22);
+      stroke-width: 1.25;
+      stroke-linejoin: round;
+      transition: fill 0.9s ease, stroke 0.9s ease, filter 0.9s ease;
+    }
+
+    .heart-polygon.completed {
+      fill: var(--heart-fill);
+      stroke: var(--heart-stroke);
+      stroke-width: 2;
+      filter: drop-shadow(0 0 18px rgba(246, 201, 69, 0.35));
+    }
+
+    .heart-trail {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.72;
+      filter: drop-shadow(0 0 5px rgba(246, 201, 69, 0.65));
+    }
+
+    .star-btn {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      transform: translate(-50%, -50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .star-btn svg {
+      width: 30px;
+      height: 30px;
+      fill: var(--star-idle);
+      transition: fill 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .star-btn.lit svg {
+      fill: var(--gold);
+      transform: scale(1.16);
+      filter: drop-shadow(0 0 10px rgba(246, 201, 69, 0.9));
+    }
+
+    .star-btn:active {
+      transform: translate(-50%, -50%) scale(0.88);
+    }
+
+    .star-message {
+      min-height: 58px;
+      padding: 6px 12px;
+      font-size: clamp(1.12rem, 4.7vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text-main);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.25s ease;
+    }
+
+    /* Post-completion reveal block */
+    .reveal-block {
+      width: 100%;
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: revealUp 0.7s ease forwards;
+    }
+
+    .reveal-block.show {
+      display: flex;
+    }
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .time-choice-line {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .pick-line {
+      font-size: clamp(1.38rem, 5.8vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .year-question {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .choice-pills {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .final-celebration {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      animation: revealUp 0.65s ease forwards;
+    }
+
+    .final-celebration.show {
+      display: flex;
+    }
+
+    .final-wish {
+      font-size: clamp(1.5rem, 6.4vw, 1.95rem);
+      font-weight: 800;
+      color: #fff5d6;
+      text-shadow: 0 4px 20px rgba(246, 201, 69, 0.45);
+    }
+
+    .replay-link {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .replay-link:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Gentle floating hearts on final answer */
+    .floating-heart {
+      position: fixed;
+      bottom: -32px;
+      pointer-events: none;
+      z-index: 20;
+      animation: riseHeart var(--dur, 4.2s) ease-out forwards;
+    }
+
+    @keyframes riseHeart {
+      0% { opacity: 0; transform: translateY(0) translateX(0) scale(0.75); }
+      15% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(-108dvh) translateX(var(--drift, 24px)) scale(1.25); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-stars" id="ambientStars" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- =======================================================
+         SCREEN 1: LOCK SCREEN
+         ======================================================= -->
+    <section class="screen active" id="lockScreen" aria-label="شاشة الباسورد">
+      <h1 class="lock-title">في سما معمولة<br />لينا إحنا الاتنين</h1>
+
+      <div class="moon-box" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="crescentGrad" x1="15" y1="10" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffe89e" />
+              <stop offset="100%" stop-color="#f2b824" />
+            </linearGradient>
+            <mask id="moonMask">
+              <rect width="100" height="100" fill="#ffffff" />
+              <circle cx="67" cy="40" r="32" fill="#000000" />
+            </mask>
+          </defs>
+          <circle cx="50" cy="50" r="38" fill="url(#crescentGrad)" mask="url(#moonMask)" />
+        </svg>
+      </div>
+
+      <form class="pass-form" id="passForm" autocomplete="off">
+        <input
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          class="pass-input"
+          id="passInput"
+          placeholder="الباسورد"
+          aria-label="الباسورد"
+          maxlength="12"
+        />
+        <button type="submit" class="gold-btn" id="openSkyBtn">افتح السما</button>
+        <p class="pass-hint" id="passHint" role="alert">الباسورد غلط، جرّب تاني</p>
+      </form>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 2: STARS HEART SCREEN
+         ======================================================= -->
+    <section class="screen" id="starsScreen" aria-label="نجومنا">
+      <h2 class="sky-heading">نجومنا</h2>
+      <div class="sky-counter" id="skyCounter">0 من 10</div>
+
+      <div class="constellation-wrap" id="constellationWrap">
+        <svg class="constellation-svg" viewBox="0 0 100 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <polygon
+            class="heart-polygon"
+            id="heartPolygon"
+            points="50,86 24,65 12,41 21,20 39,23 50,36 61,23 79,20 88,41 76,65"
+          />
+          <polyline class="heart-trail" id="heartTrail" points="" />
+        </svg>
+      </div>
+
+      <p class="star-message" id="starMessage">دوس على أي نجمة</p>
+
+      <div class="reveal-block" id="revealBlock">
+        <p class="time-choice-line">ولو الزمن رجع بيا هختارك انت</p>
+        <p class="pick-line">من بين كل النجوم، اخترتك إنت ❤️</p>
+        <p class="year-question">سنة 2027 لينا سوا؟</p>
+        <div class="choice-pills" id="choicePills">
+          <button type="button" class="gold-btn" data-choice="sure">أكيد</button>
+          <button type="button" class="gold-btn" data-choice="ofcourse">طبعًا</button>
+        </div>
+      </div>
+
+      <div class="final-celebration" id="finalCelebration">
+        <p class="final-wish">كل سنة وإحنا سوا ❤️</p>
+        <button type="button" class="replay-link" id="replayBtn">إعادة من الأول</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const PASSCODE = "1972022";
+
+      // Exact 10 Arabic messages requested by the user
+      const MESSAGES = [
+        "بحبك",
+        "بحب عيونك",
+        "بحب لما بتدلعني وتقولي رتوچه",
+        "بحب ريحتك",
+        "بفرح لما بشوفك مبسوط",
+        "بحب حنيتك",
+        "نفسي تبقا جوزي",
+        "بموت فيك ي مجاميجو",
+        "بزعل منك بس مش بعرف اكرهك",
+        "أنت أجمـل حاجة حصلتلي في حياتي"
+      ];
+
+      // 10 heart-shaped star coordinates (viewBox 100 x 96), starting from bottom tip clockwise
+      const HEART_POINTS = [
+        { x: 50, y: 86 },
+        { x: 24, y: 65 },
+        { x: 12, y: 41 },
+        { x: 21, y: 20 },
+        { x: 39, y: 23 },
+        { x: 50, y: 36 },
+        { x: 61, y: 23 },
+        { x: 79, y: 20 },
+        { x: 88, y: 41 },
+        { x: 76, y: 65 }
+      ];
+
+      // Populate subtle background stars
+      const ambientStars = document.getElementById("ambientStars");
+      for (let i = 0; i < 34; i++) {
+        const dot = document.createElement("span");
+        dot.className = "ambient-star";
+        const size = (1.5 + Math.random() * 2.4).toFixed(1);
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = (Math.random() * 100).toFixed(2) + "%";
+        dot.style.top = (Math.random() * 100).toFixed(2) + "%";
+        dot.style.setProperty("--dur", (3 + Math.random() * 4.5).toFixed(1) + "s");
+        dot.style.animationDelay = (Math.random() * 4).toFixed(1) + "s";
+        ambientStars.appendChild(dot);
+      }
+
+      // Lock screen handling
+      const lockScreen = document.getElementById("lockScreen");
+      const starsScreen = document.getElementById("starsScreen");
+      const passForm = document.getElementById("passForm");
+      const passInput = document.getElementById("passInput");
+      const passHint = document.getElementById("passHint");
+
+      passForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const value = passInput.value.trim();
+
+        if (value === PASSCODE) {
+          passHint.classList.remove("show");
+          lockScreen.classList.remove("active");
+          starsScreen.classList.add("active");
+        } else {
+          passHint.classList.add("show");
+          passInput.classList.remove("shake");
+          void passInput.offsetWidth;
+          passInput.classList.add("shake");
+          passInput.select();
+        }
+      });
+
+      passInput.addEventListener("input", function () {
+        passHint.classList.remove("show");
+      });
+
+      // Stars constellation setup
+      const constellationWrap = document.getElementById("constellationWrap");
+      const heartPolygon = document.getElementById("heartPolygon");
+      const heartTrail = document.getElementById("heartTrail");
+      const skyCounter = document.getElementById("skyCounter");
+      const starMessage = document.getElementById("starMessage");
+      const revealBlock = document.getElementById("revealBlock");
+      const choicePills = document.getElementById("choicePills");
+      const finalCelebration = document.getElementById("finalCelebration");
+      const replayBtn = document.getElementById("replayBtn");
+
+      const litOrder = [];
+      const litSet = new Set();
+      let heartTimer = null;
+
+      const starButtons = HEART_POINTS.map((pt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-btn";
+        btn.style.left = pt.x + "%";
+        btn.style.top = (pt.y / 96) * 100 + "%";
+        btn.setAttribute("aria-label", `نجمة ${idx + 1}`);
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/>
+          </svg>
+        `;
+
+        btn.addEventListener("click", function () {
+          starMessage.textContent = MESSAGES[idx];
+
+          if (!litSet.has(idx)) {
+            litSet.add(idx);
+            litOrder.push(idx);
+            btn.classList.add("lit");
+            skyCounter.textContent = `${litSet.size} من 10`;
+            updateTrail();
+
+            if (litSet.size === HEART_POINTS.length) {
+              heartPolygon.classList.add("completed");
+              revealBlock.classList.add("show");
+            }
+          }
+        });
+
+        constellationWrap.appendChild(btn);
+        return btn;
+      });
+
+      function updateTrail() {
+        const pts = litOrder.map((i) => `${HEART_POINTS[i].x},${HEART_POINTS[i].y}`);
+        if (litOrder.length === HEART_POINTS.length) {
+          pts.push(`${HEART_POINTS[litOrder[0]].x},${HEART_POINTS[litOrder[0]].y}`);
+        }
+        heartTrail.setAttribute("points", pts.join(" "));
+      }
+
+      // Final choice buttons
+      choicePills.addEventListener("click", function (e) {
+        const pill = e.target.closest("button[data-choice]");
+        if (!pill) return;
+
+        choicePills.style.display = "none";
+        finalCelebration.classList.add("show");
+        startGentleHearts();
+      });
+
+      function spawnHeart() {
+        const el = document.createElement("span");
+        el.className = "floating-heart";
+        el.textContent = Math.random() > 0.35 ? "❤️" : "✨";
+        el.style.left = (8 + Math.random() * 84) + "vw";
+        el.style.fontSize = (18 + Math.random() * 14) + "px";
+        el.style.setProperty("--drift", ((Math.random() - 0.5) * 70).toFixed(0) + "px");
+        el.style.setProperty("--dur", (3.6 + Math.random() * 2.2).toFixed(1) + "s");
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 6000);
+      }
+
+      function startGentleHearts() {
+        if (heartTimer) clearInterval(heartTimer);
+        for (let i = 0; i < 8; i++) {
+          setTimeout(spawnHeart, i * 180);
+        }
+        heartTimer = setInterval(spawnHeart, 650);
+      }
+
+      // Replay button
+      replayBtn.addEventListener("click", function () {
+        if (heartTimer) {
+          clearInterval(heartTimer);
+          heartTimer = null;
+        }
+        litOrder.length = 0;
+        litSet.clear();
+        
