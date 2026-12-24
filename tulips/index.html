@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bouquet</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    canvas {
+      width: min(100vw, 56.25vh);
+      height: min(100vh, 177.78vw);
+      max-width: 540px;
+      max-height: 960px;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="96" height="128"></canvas>
+  <script>
+    const canvas = document.getElementById("c");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const gems = [];
+    const rand = (seed) => {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => (s = (s * 16807) % 2147483647) / 2147483647;
+    };
+    const rng = rand(42);
+
+    const tulips = [
+      [-0.45, 0.72, 0.22], [-0.18, 0.78, 0.24], [0.12, 0.76, 0.23],
+      [0.42, 0.71, 0.22], [-0.30, 0.63, 0.21], [0.0, 0.66, 0.25],
+      [0.28, 0.64, 0.21], [0.0, 0.84, 0.22]
+    ];
+
+    const stems = [-0.35, -0.23, -0.11
